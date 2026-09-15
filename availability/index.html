@@ -212,9 +212,7 @@ const CONFIG = {
   // List every date you want to offer, as 'YYYY-MM-DD', in order.
   // Use dateRange('start','end') to generate a contiguous run instead of
   // typing each date — e.g. a 2-week window, or just 3 days.
-  offeredDates: dateRange('2026-08-31', '2026-09-13')
-    .filter(d => d !== '2026-09-07')   // Labor Day, holiday
-    .filter(d => d !== '2026-08-31'),  // removed per request
+  offeredDates: dateRange('2026-09-16', '2026-09-30'),
   showEvening: true,                 // false hides the Evening block entirely
   showWeekends: true,                // false auto-drops Sat/Sun out of offeredDates
   blockedSlots: [],                  // one-off exceptions, e.g. ['2026-09-01_PM'] blocks just that slot

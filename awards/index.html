@@ -77,6 +77,7 @@
   details.card[open] summary:before{content:"▾"}
   .cname{font-weight:700;font-size:16px}
   .cwhen{font-size:13px;font-weight:600;color:var(--orange-dark)}
+  .cdl{flex-basis:100%;margin-left:22px;font-size:14px;color:var(--ink)} .cdl strong{color:var(--orange-dark)} .cdn{display:block;font-size:12px;color:var(--muted)}
   .cwhy{flex-basis:100%;font-size:13px;color:var(--muted);margin-left:22px}
   .cbody{padding:0 16px 14px 38px;font-size:14px}
   .cbody dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 10px}
@@ -255,41 +256,41 @@ const ELABEL={yes:"Eligible",cond:"Conditional",no:"Not eligible",unk:"Unknown"}
 
 const SHORTLIST = [
   {tier:"Do now — before launch",items:[
-    {name:"App Store Featuring Nomination (Apple)",when:"Submit this week",why:"Not an award, but the highest-impact free step: asks Apple's editors to feature the app at launch.",
+    {name:"App Store Featuring Nomination (Apple)",dl:null,dlText:"No fixed deadline — submit at least 2 weeks before the iOS release",when:"Submit as soon as the release date is set",why:"Not an award, but the highest-impact free step: asks Apple's editors to feature the app at launch.",
      facts:[["What it is","A 'Featuring Nomination' submitted inside App Store Connect for an app launch, new content or an update."],["Lead time","Apple asks for at least 2 weeks' notice and recommends up to 3 months ahead. Submit as soon as the iOS release date is set (approval was still pending in mid-December)."],["Cost","Free"],["Who can submit","Someone on the Faith Tech App Store Connect team (Admin, App Manager or Marketing role)."]],
      steps:["Confirm who on the team has App Store Connect access","Open the app in App Store Connect → Featuring → Nominations → Create Nomination","Choose type: App Launch; set the launch date","Write the description (1,000 characters max): what VIVA is, the celebrity cast, why it matters to Spanish-speaking listeners","Select relevant countries/regions (U.S., Mexico, Latin America, Spain)","Have promo assets ready in case Apple asks: app icon, screenshots, short video"],
      link:"https://developer.apple.com/app-store/getting-featured/"},
-    {name:"Google Play — editorial / featuring request",when:"Alongside Apple",why:"Same idea for the Android app.",
+    {name:"Google Play — editorial / featuring request",dl:null,dlText:"No fixed deadline",when:"Alongside Apple",why:"Same idea for the Android app.",
      facts:[["Note","Not researched in detail yet — Google's featuring process runs through Play Console. Ask whoever manages the Play Console account."]],
      steps:["Ask the Play Console account owner what featuring or promotional options are available for the launch"]}
   ]},
   {tier:"Tier 1 — enter in January / February",items:[
-    {name:"Webby Awards (31st)",when:"Extended deadline Feb 5, 2027",why:"Best fit for the app. Apps must be live when entered, but don't need to have launched this season.",
+    {name:"Webby Awards (31st)",dl:"2027-02-05",dlText:"Feb 5, 2027 (extended)",dlNote:"Dec 18, 2026 final deadline only if the app is already public",when:"",why:"Best fit for the app. Apps must be live when entered, but don't need to have launched this season.",
      facts:[["Enter","The VIVA app"],["Category","Apps, Software & Immersive → General Apps (pick the closest; a religion/spirituality or lifestyle app category if offered)"],["Eligibility","App must be live and accessible at the time of entry"],["Language","Non-English work is allowed, but must be accessible to mostly English-speaking judges"],["Fee","Shown at checkout; extended-deadline pricing is higher than Dec 18"],["Deadline","Final Dec 18, 2026 if the app is already public; otherwise extended Feb 5, 2027"]],
      steps:["Wait until the app is live in both stores","App Store + Google Play links","Short English description of VIVA and what makes it different","Screenshots, plus a 1–2 minute walkthrough video with English subtitles","Notes for judges on how to navigate in English","Credits: Faith Tech, key team, celebrity cast highlights","Pay the entry fee per category"],
      flag:"Entries are judged in English. A subtitled walkthrough video will matter a lot.",link:"https://www.webbyawards.com/eligibility-and-guidelines/"},
-    {name:"New York Festivals Radio Awards 2027",when:"Deadline Jan 31, 2027",why:"Has audiobook categories, and work released Jan 1, 2026 – Jan 31, 2027 is eligible, so the December 2026 release counts.",
+    {name:"New York Festivals Radio Awards 2027",dl:"2027-01-31",dlText:"Jan 31, 2027",dlNote:"Payment due within 7 business days of submitting",when:"",why:"Has audiobook categories, and work released Jan 1, 2026 – Jan 31, 2027 is eligible, so the December 2026 release counts.",
      facts:[["Enter","The Spanish audio Bible (NBLA and/or NJ)"],["Category","Audiobook categories (incl. Audio Book Technical Production Team); check the 2027 list"],["Eligibility","Released between Jan 1, 2026 and Jan 31, 2027"],["Format","Single entry: 1 piece + 1 supplemental case-study file. Series entry allows more files."],["Fee","Per category; shown at checkout. Late entries may carry a 10% late fee."],["Payment","Due within 7 business days of submitting"]],
      steps:["Confirm the audio Bible is publicly released before Jan 31","Pick the strongest excerpt (an episode or book section) as the entry file","Write a 1-page case study: the production, cast, Miami & Mexico City sessions, scale","Production credits (director, producers, sound team)","Decide: one category or several (fee per category)","Submit by Jan 31 and pay within 7 business days"],
      link:"https://radio.newyorkfestivals.com/Competition/Rules"}
   ]},
   {tier:"Tier 2 — spring 2027",items:[
-    {name:"Telly Awards (48th)",when:"Final deadline TBA (last season: Feb 20)",why:"For the trailer or promo video.",
+    {name:"Telly Awards (48th)",dl:null,dlText:"Not announced yet",dlNote:"Last season's final deadline was Feb 20",when:"",why:"For the trailer or promo video.",
      facts:[["Enter","Trailer / promo video (Branded Content, Commercials & Marketing, or Social Video)"],["Eligibility","Work produced Jan 1, 2025 or later"],["Language","Must be in English or subtitled in English"],["Fee","Per category"]],
      steps:["Finished trailer with English subtitles","Public video link (needed for People's Telly)","Pick 1–2 categories","Credits for the production team"],link:"https://www.tellyawards.com/work/eligibility/"},
-    {name:"Imagen Awards (41st)",when:"Call for entries opens Mar 1, 2027",why:"The main Latino entertainment awards. Spanish-language work is accepted if released first in a U.S. market.",
+    {name:"Imagen Awards (41st)",dl:null,dlText:"Not announced yet",dlNote:"Call for entries opens Mar 1, 2027",when:"",why:"The main Latino entertainment awards. Spanish-language work is accepted if released first in a U.S. market.",
      facts:[["Enter","Trailer/advertising, and possibly the audio Bible under podcast-type categories — confirm categories in March"],["Eligibility","Last cycle: first aired/distributed May 1 – Apr 30. Spanish entries need English subtitles."],["Fee","Last cycles were about $250–$300 per entry, per category"]],
      steps:["Check the 2027 categories on Mar 1","English-subtitled screener","Signed waiver & release","Headshots/bios if entering performers"],link:"https://www.imagen.org/awards/call-for-entries/guidelines/"}
   ]},
   {tier:"Tier 3 — the big ones (summer / fall 2027)",items:[
-    {name:"Audie Awards 2028",when:"Submissions likely open ~June 2027",why:"Strongest category fit: there's a Spanish-language Audie, plus Best Production & Sound Design and Ensemble Performance (which now includes audio drama).",
+    {name:"Audie Awards 2028",dl:null,dlText:"Not announced yet",dlNote:"Submissions expected to open ~June 2027",when:"",why:"Strongest category fit: there's a Spanish-language Audie, plus Best Production & Sound Design and Ensemble Performance (which now includes audio drama).",
      facts:[["Enter","The Spanish audio Bible"],["Categories","Español – Spanish Language; Best Production and Sound Design; Ensemble Performance; Faith-Based"],["Eligibility","Release-date window runs Nov 1 – Oct 31, so a December 2026 release should fall in the 2028 cycle"],["Requirement","Must be for sale in the U.S. as a CD or in digital format, at least 51% spoken word. Titles not on Audible can be submitted via a Dropbox link."],["Limits","One entry per category type; up to 4 titles per category"]],
      steps:["Ask the APA whether an app-only title qualifies (and whether it matters that access is paid or free)","Document the official U.S. release date","Decide whether to join the APA (affects fees and limits)","Calendar the June 2027 call for entries"],
      flag:"VIVA is app-only. If listeners pay for it in the app, it may qualify as 'for sale in digital format' — confirm with the APA before planning around it. If the app is free, it likely does not qualify.",link:"https://www.audiopub.org/audie-awards"},
-    {name:"SOVAS Voice Arts Awards (2028 season)",when:"Likely fall 2027",why:"Has Spanish-language audiobook categories and honors the voice cast directly. The 2027 window closed Oct 12, 2026, so VIVA goes into the next season.",
+    {name:"SOVAS Voice Arts Awards (2028 season)",dl:null,dlText:"Not announced yet",dlNote:"2028 season expected to open in fall 2027",when:"",why:"Has Spanish-language audiobook categories and honors the voice cast directly. The 2027 window closed Oct 12, 2026, so VIVA goes into the next season.",
      facts:[["Enter","Audio Bible excerpts; possibly individual narrators"],["Categories","Spanish audiobook narration categories (fiction / non-fiction)"],["Eligibility","Released within the season's eligibility period"]],
      steps:["Confirm with SOVAS that an app-only release qualifies","Calendar the 2028 season opening","Pick standout performances to submit","Get talent/rights permission for excerpts"],link:"https://sovas.secure-platform.com/a/page/RulesAndFees"},
-    {name:"ECPA Christian Book Awards (2028)",when:"Submissions in September",why:"Has Bibles and Audio categories.",
+    {name:"ECPA Christian Book Awards (2028)",dl:null,dlText:"Not announced yet",dlNote:"Last cycle took submissions Sept 1–30",when:"",why:"Has Bibles and Audio categories.",
      facts:[["Who can submit","ECPA member publishers only"],["Timing","Last cycle took submissions Sept 1–30 for the following spring"]],
      steps:["Check whether Faith Tech (or a distributor) is an ECPA member","Calendar September 2027"],link:"https://rushtopress.org/?p=18614"}
   ]}
@@ -303,7 +304,7 @@ const SKIP = [
 ];
 function renderShortlist(){
   document.getElementById("shortlist").innerHTML=SHORTLIST.map(t=>`<div class="tier">${t.tier}</div>`+t.items.map(c=>
-    `<details class="card"><summary><span class="cname">${c.name}</span><span class="cwhen">${c.when}</span><span class="cwhy">${c.why}</span></summary>
+    `<details class="card"><summary><span class="cname">${c.name}</span>${c.when?`<span class="cwhen">${c.when}</span>`:""}<span class="cdl"><strong>Deadline:</strong> ${c.dlText}${c.dl?(()=>{const d=daysUntil(c.dl);return ` <span class="days ${d<0?"cool":d<=7?"hot":d<=30?"warm":"cool"}" style="display:inline">(${d<0?"passed":d===0?"today":d===1?"tomorrow":d+" days left"})</span>`})():""}${c.dlNote?`<span class="cdn">${c.dlNote}</span>`:""}</span><span class="cwhy">${c.why}</span></summary>
      <div class="cbody"><dl>${c.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>
      <h4>Entry checklist</h4><ul class="chk">${c.steps.map(s=>`<li>${s}</li>`).join("")}</ul>
      ${c.flag?`<div class="flag">⚠ ${c.flag}</div>`:""}

@@ -58,6 +58,416 @@
   .note{color:var(--ink)} tr.closed .note{color:var(--closed)}
   .fit{display:block;margin-top:4px;font-size:12px;color:var(--orange-dark)}
   .checked{font-size:11px;color:var(--muted);white-space:nowrap}
+  .tags{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+  .tag.people{color:#5B2A86;background:#EFE6F7} .tag.english{color:#1F5FA8;background:#E7EFFA} .tag.new{color:#fff;background:var(--orange)}
+  .roles{font-size:12px;color:var(--muted);margin-top:3px} .roles strong{color:#5B2A86;font-weight:600}
+  .tagkey{font-size:13px;color:var(--muted);margin:-4px 0 12px} .tagkey span.tag{margin-right:4px} .tagkey .k{margin-right:14px;display:inline-block}
+  td.elig{min-width:260px;font-size:13px}
+  .ep{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;margin-bottom:4px}
+  .ep.yes{color:var(--open);background:var(--open-bg)} .ep.cond{color:var(--unclear);background:var(--unclear-bg)} .ep.no{color:#8E2B2B;background:#F8E3E3} .ep.unk{color:var(--closed);background:var(--closed-bg)}
+  .er{color:var(--ink)} .eq{margin-top:4px;color:var(--orange-dark)} .eq strong{font-weight:700}
+  .sl{margin-bottom:26px}
+  .sl h2{font-size:20px;margin:0 0 4px}
+  .sl .intro{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .assume{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+  .assume strong{color:var(--orange-dark)}
+  .assume ul{margin:6px 0 0;padding-left:18px}
+  .tier{margin:18px 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-dark)}
+  details.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;margin-bottom:10px}
+  details.card[open]{box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  details.card summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary:before{content:"▸";color:var(--orange);font-weight:700}
+  details.card[open] summary:before{content:"▾"}
+  .cname{font-weight:700;font-size:16px}
+  .cwhen{font-size:13px;font-weight:600;color:var(--orange-dark)}
+  .cdl{flex-basis:100%;margin-left:22px;font-size:14px;color:var(--ink)} .cdl strong{color:var(--orange-dark)} .cdn{display:block;font-size:12px;color:var(--muted)}
+  .cbdl{background:var(--orange-soft);border-radius:6px;padding:8px 12px;margin:0 0 12px;font-size:14px} .cbdl strong{color:var(--orange-dark)}
+  .cwhy{flex-basis:100%;font-size:13px;color:var(--muted);margin-left:22px}
+  .cbody{padding:0 16px 14px 38px;font-size:14px}
+  .cbody dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 10px}
+  .cbody dt{font-weight:600;color:var(--muted)}
+  .cbody dd{margin:0}
+  .cbody h4{margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--orange-dark)}
+  .cbody ul.chk{list-style:none;padding:0;margin:0}
+  .cbody ul.chk li{padding:3px 0 3px 24px;position:relative}
+  .cbody ul.chk li:before{content:"☐";position:absolute;left:0;color:var(--orange)}
+  .flag{background:#FFF4D6;border-radius:6px;padding:6px 10px;margin-top:8px;font-size:13px}
+  .skip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 34px;font-size:14px;margin:0}
+  .skip li{margin:4px 0}
+  .pill.skipp{color:#7A2E2E;background:#F8E6E6}
+  @media (max-width:760px){.cbody dl{grid-template-columns:1fr}.cbody{padding-left:16px}}
+  footer{max-width:1180px;margin:18px auto 30px;padding:0 20px;font-size:12px;color:var(--muted)}
+  footer .key span{display:inline-block;margin-right:14px}
+  @media (max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:22px}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    td{border:none;padding:4px 14px}
+  }
+  @media print{
+    header{background:#fff;color:var(--ink)} .sub{color:var(--muted)}
+    .controls{display:none} .tablewrap{border:none} th{position:static}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">¡VIVA! La Santa Biblia · Faith Tech</div>
+    <h1>Awards Submission Tracker</h1>
+    <div class="sub">Deadlines last checked <strong id="checkedDate">December 16, 2026</strong>; shortlist and eligibility updated <strong>December 17, 2026</strong>. Countdowns update automatically each day. Always confirm on the award's own site before submitting.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sl">
+    <h2>Priority shortlist for VIVA</h2>
+    <p class="intro">Ranked by fit and timing. The New Testament was released in the VIVA app in December 2026; the full Bible is expected by the end of 2026 (EFE, Dec 14, 2026). Click an award to open its entry checklist.</p>
+    <div class="assume"><strong>Before entering, confirm:</strong>
+      <ul>
+        <li>The official public release date, and whether the app can be downloaded by the public in the App Store and Google Play (several awards depend on it).</li>
+        <li>Whether listeners pay for the audio Bible inside the app (purchase or subscription). VIVA is app-only — not on Audible, Spotify or other stores — and some awards require the title to be for sale or in general distribution.</li>
+        <li>Who at Faith Tech holds the App Store Connect and rights-holder access needed to submit.</li>
+      </ul>
+    </div>
+    <div id="shortlist"></div>
+    <div class="tier">Ruled out for now</div>
+    <ul class="skip" id="skiplist"></ul>
+  </section>
+
+  <h2 style="font-size:20px;margin:0 0 10px">All awards researched</h2>
+  <div class="stats" id="stats"></div>
+  <div class="urgent" id="urgent"></div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search awards, types or notes…" aria-label="Search">
+    <select id="typeFilter" aria-label="Filter by type"><option value="">All types</option></select>
+    <select id="eligFilter" aria-label="Filter by eligibility">
+      <option value="">All eligibility</option>
+      <option value="yes">Eligible</option>
+      <option value="cond">Conditional</option>
+      <option value="no">Not eligible</option>
+      <option value="unk">Unknown</option>
+    </select>
+    <select id="statusFilter" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="open">Open now</option>
+      <option value="soon">Opens soon</option>
+      <option value="unclear">Unclear</option>
+      <option value="closed">Closed</option>
+    </select>
+    <select id="tagFilter" aria-label="Filter by tag">
+      <option value="">All tags</option>
+      <option value="people">People &amp; team</option>
+      <option value="english">English edition</option>
+      <option value="new">New (Dec 17)</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="tagkey">
+    <span class="k"><span class="tag people">People &amp; team</span> has categories that honor individuals or the team (director, producer, cast, sound, score)</span>
+    <span class="k"><span class="tag english">English edition</span> opens up or improves once the English (NIV) edition is released in 2027</span>
+    <span class="k"><span class="tag new">New</span> added Dec 17, 2026</span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th data-k="name">Award <span class="arr"></span></th>
+        <th data-k="status">Status <span class="arr"></span></th>
+        <th data-k="date">Next deadline <span class="arr">▲</span></th>
+        <th data-k="note">Deadline details</th>
+        <th data-k="elig">Eligibility for VIVA</th>
+        <th data-k="checked">Checked</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <div class="key">
+    <span><span class="pill open">Open now</span> accepting entries</span>
+    <span><span class="pill soon">Opens soon</span> next cycle not open yet</span>
+    <span><span class="pill unclear">Unclear</span> no current deadline posted — contact organizer</span>
+    <span><span class="pill closed">Closed</span> this cycle is over</span>
+  </div>
+  <p>"Eligibility for VIVA" reflects VIVA as released (Spanish, app-only, December 2026) and was reviewed December 17, 2026. "Checked Dec 16" means the date was confirmed online on December 16, 2026. "From Nov 19" means it carries over from the November 19 review and was not rechecked. Prepared by Liz Castro Botley for VIVA and its PR partners.</p>
+</footer>
+
+<script>
+const AWARDS = [
+  // OPEN NOW
+  {name:"Webby Awards",type:"Digital & apps",status:"open",date:"2026-12-18",note:"Final entry deadline Dec 18, 2026. Extended deadline Feb 5, 2027.",fit:"Main fit for the VIVA app. App must be live when entered — target the Feb 5 extended deadline.",url:"https://www.webbyawards.com/",checked:"dec16"},
+  {name:"Digiday Video & TV Awards",type:"Video & TV",status:"open",date:"2026-12-18",note:"Regular deadline Dec 18, 2026 ($599). Last chance Jan 29, 2027 ($729).",url:"https://digiday.com/awards/video-tv/",checked:"dec16"},
+  {name:"Digiday Creator Awards",type:"Digital & social",status:"open",date:"2026-12-18",note:"Early deadline Dec 18, 2026 ($499). Regular Jan 29, 2027. Last chance Mar 12, 2027.",url:"https://digiday.com/awards/digiday-creator-awards/",checked:"dec16"},
+  {name:"IPPY Awards (Independent Publisher)",type:"Books & audiobooks",status:"open",date:"2027-03-04",note:"Early-bird 2 pricing ($89) ran through Dec 16, 2026. Final deadline Mar 4, 2027 ($99/category). Audiobooks entered as a gift code.",fit:"Not eligible for VIVA: English-language books only. Revisit for the English (NIV) edition.",url:"https://ippyawards.com/",checked:"dec16"},
+  {name:"D&AD Awards",type:"Advertising & design",status:"open",date:"2027-04-14",note:"30%-off tier ended Dec 16, 2026. Next price tier: D&AD's pages differ (Feb 17 vs. Apr 14, 2027) — confirm on site.",fit:"Advertising award — only if a paid campaign runs.",url:"https://www.dandad.org/awards/d-ad-awards/terms-and-conditions",checked:"dec16"},
+  {name:"Odyssey Award",type:"Audiobooks (youth)",status:"open",date:"2026-12-31",note:"Dec 31, 2026 per Nov 19 check. The 2027 committee reviews audiobooks released Nov 1, 2025 – Oct 31, 2026.",fit:"Only fits a youth / Jr. VIVA edition.",url:"https://www.ala.org/alsc/awardsgrants/bookmedia/odyssey",checked:"nov19"},
+  {name:"The One Show",type:"Advertising & creative",status:"open",date:"2027-01-22",note:"Advance deadline (Dec 11) passed. Early Jan 22, standard Feb 12, final Mar 5, 2027. Late entries with fee until Mar 12.",url:"https://oneshow.org/dates/",checked:"dec16"},
+  {name:"Foreword INDIES",type:"Books & audiobooks",status:"open",date:"2027-01-22",note:"Jan 22, 2027 per Nov 19 check. For 2026 titles.",fit:"Possible: the New Testament came out in 2026. Confirm Foreword accepts an app-only Spanish audiobook.",url:"https://publishers.forewordreviews.com/awards/",checked:"nov19"},
+  {name:"New York Festivals Radio Awards",type:"Audio & radio",status:"open",date:"2027-01-31",note:"Deadline Jan 31, 2027. Work released Jan 1, 2026 – Jan 31, 2027 is eligible.",fit:"Tier 1 fit. Has audiobook categories; the December 2026 release is inside the window.",url:"https://radio.newyorkfestivals.com/",checked:"dec16"},
+  {name:"Shorty Awards (19th)",type:"Digital & social",status:"open",date:null,dateLabel:"TBA (likely late Jan)",note:"Open now. Early deadline (Dec 3) passed. Later deadlines not posted yet; last season's official deadline was Jan 29.",url:"https://shortyawards.com/",checked:"dec16"},
+  {name:"Telly Awards (48th)",type:"Video & TV",status:"open",date:null,dateLabel:"Final TBA",note:"Open now. Early deadline (Dec 11) passed. Final deadline not announced yet; last season's was Feb 20.",url:"https://www.tellyawards.com/",checked:"dec16"},
+  {name:"Next Generation Indie Book Awards",type:"Books & audiobooks",status:"open",date:"2027-02-12",note:"Deadline Feb 12, 2027. $80 first category, $65 each additional.",fit:"Not eligible for VIVA: English-language books only. Revisit for the English edition.",url:"https://indiebookawards.com/",checked:"dec16"},
+  {name:"Nautilus Book Awards",type:"Books (spiritual)",status:"open",date:null,dateLabel:"Not posted",note:"2027 entry form is live; deadline not posted. Last season's book shipping deadline was Feb 9.",url:"https://www.nautilusbookawards.com/",checked:"dec16"},
+  {name:"AudioFile Magazine",type:"Audiobook reviews",status:"open",date:null,dateLabel:"Anytime",note:"Review submission, not a contest — submit anytime.",url:"https://www.audiofilemagazine.com/",checked:"nov19"},
+  {name:"Booklist",type:"Audiobook reviews",status:"open",date:null,dateLabel:"Anytime",note:"Review submission, not a contest — submit anytime.",url:"https://www.booklistonline.com/",checked:"nov19"},
+
+  // OPENS SOON
+  {name:"Clio Music",type:"Music",status:"soon",date:"2027-05-21",note:"Opens Jan 5, 2027. 1st deadline Mar 12, 2nd Apr 23, final May 21, 2027.",url:"https://clios.com/clio-music/entry-information/key-dates/",checked:"dec16"},
+  {name:"Cannes Lions",type:"Advertising & creative",status:"soon",date:"2027-04-08",note:"Entries open Jan 14, 2027. Late fees after Mar 4. Final deadline Apr 8, 2027.",url:"https://www.canneslions.com/awards/awards-support/dates-and-fees",checked:"dec16"},
+  {name:"Hispanic Marketing Council Strategic Excellence Awards",type:"Hispanic / Latino",status:"soon",date:null,dateLabel:"Expected Jan 2027",note:"Not open yet. The 2026 call opened Jan 16, 2026.",url:"https://hispanicmarketingcouncil.org/strategic-excellence-awards/",checked:"dec16"},
+  {name:"AICP Awards",type:"Advertising production",status:"soon",date:null,dateLabel:"Expected Jan 2027",note:"Not open yet. The 2026 entry site opened Jan 21, 2026; deadline was Mar 11.",url:"https://aicp.com/aicp-awards/aicp-awards-entry-information",checked:"dec16"},
+  {name:"Religion Communicators Council — DeRose-Hinkhouse",type:"Faith communications",status:"soon",date:null,dateLabel:"Not posted",note:"2027 entries 'open in late 2026' — not posted yet. Past deadlines were Jan 31.",fit:"RCC members only.",url:"https://religioncommunicators.org/",checked:"dec16"},
+  {name:"Imagen Awards (41st)",type:"Hispanic / Latino",status:"soon",date:null,dateLabel:"Opens Mar 1, 2027",note:"Call for entries opens Mar 1, 2027. English or Spanish-language entries.",url:"https://www.imagen.org/awards/call-for-entries/",checked:"dec16"},
+  {name:"ANA Multicultural Excellence Awards",type:"Hispanic / multicultural",status:"soon",date:null,dateLabel:"~Apr 2027",note:"Expected to open ~Apr 2027; 2026 deadlines were May–June.",checked:"nov19"},
+  {name:"Anthem Awards",type:"Purpose / impact",status:"soon",date:null,dateLabel:"Spring 2027",note:"7th annual opens spring 2027.",checked:"nov19"},
+
+  // UNCLEAR
+  {name:"Christian Indie Awards (CIPA)",type:"Faith books",status:"unclear",date:null,dateLabel:"Not posted",note:"2027 cycle running (early-bird ended Jun 1, 2026; winners Apr 2027). Final deadline not posted — email CIPA.",url:"https://christianaward.com/eligibility-guidelines/",checked:"dec16"},
+  {name:"IBPA Book Awards",type:"Books & audiobooks",status:"unclear",date:null,dateLabel:"Possibly closed",note:"Last cycle's final postmark deadline was Dec 15 of the publication year, so 2026 titles may have closed Dec 15, 2026. Confirm with IBPA. Membership required.",url:"https://www.ibpabookaward.org/how-to-enter",checked:"dec16"},
+  {name:"Independent Press Award",type:"Books & audiobooks",status:"unclear",date:null,dateLabel:"Not posted",note:"2027 deadline not posted; 2026 cycle closed Feb 20.",checked:"nov19"},
+  {name:"ALA Listen List",type:"Audiobooks",status:"unclear",date:null,dateLabel:"No public deadline",note:"Committee selects 2026 titles; no public deadline found — email RUSA.",checked:"nov19"},
+  {name:"NAMIC Vision Awards",type:"Multicultural media",status:"unclear",date:null,dateLabel:"Not announced",note:"2027 cycle not announced.",checked:"nov19"},
+  {name:"Promax Awards",type:"Entertainment marketing",status:"unclear",date:null,dateLabel:"Not found",note:"2027 dates not found.",checked:"nov19"},
+  {name:"iHeartPodcast Awards",type:"Podcast",status:"unclear",date:null,dateLabel:"No public process",note:"No public submission process found.",checked:"nov19"},
+  {name:"People's Choice Podcast Awards",type:"Podcast",status:"unclear",date:null,dateLabel:"Not found",note:"No current cycle found.",checked:"nov19"},
+  {name:"Hispanicize Awards",type:"Hispanic / Latino",status:"unclear",date:null,dateLabel:"Not found",note:"No current cycle found.",checked:"nov19"},
+  {name:"Adweek awards",type:"Advertising",status:"unclear",date:null,dateLabel:"Not found",note:"No matching 2027 program found.",checked:"nov19"},
+  {name:"Mobile Growth Awards",type:"Digital & apps",status:"unclear",date:null,dateLabel:"Not found",note:"No current cycle found.",checked:"nov19"},
+
+  // CLOSED
+  {name:"Fast Company World Changing Ideas",type:"Purpose / impact",status:"closed",date:null,dateLabel:"Closed Dec 11",note:"2027 final deadline was Dec 11, 2026.",url:"https://www.fastcompany.com/apply",checked:"dec16"},
+  {name:"Illumination Christian Book Awards",type:"Faith books",status:"closed",date:null,dateLabel:"Closed Dec 10",note:"Deadline was Dec 10, 2026.",checked:"nov19"},
+  {name:"Guild of Music Supervisors Awards",type:"Music",status:"closed",date:null,dateLabel:"Closed Dec 9",note:"Late deadline was Dec 9, 2026.",checked:"nov19"},
+  {name:"Audie Awards",type:"Audiobooks",status:"closed",date:null,dateLabel:"Closed",note:"2027 submissions closed. Next chance: 2028 Audies.",fit:"Strongest category fit — calendar the 2028 cycle.",url:"https://www.audiopub.org/audie-awards",checked:"nov19"},
+  {name:"NAACP Image Awards",type:"Entertainment",status:"closed",date:null,dateLabel:"Closed Nov 13",note:"Online submissions closed Nov 13, 2026.",checked:"nov19"},
+  {name:"The Ambies",type:"Podcast & audio",status:"closed",date:null,dateLabel:"Closed Nov 6",note:"Closed Nov 6, 2026.",checked:"nov19"},
+  {name:"SXSW Innovation Awards",type:"Digital & apps",status:"closed",date:null,dateLabel:"Closed",note:"Regular entry closed early Nov 2026.",checked:"nov19"},
+  {name:"Hollywood Music in Media Awards",type:"Music",status:"closed",date:null,dateLabel:"Closed Oct 15",note:"Closed Oct 15, 2026.",checked:"nov19"},
+  {name:"SOVAS (Voice Arts Awards)",type:"Voice & audio",status:"closed",date:null,dateLabel:"Closed",note:"Eligibility window ended Oct 9, 2026.",checked:"nov19"},
+  {name:"ECPA Christian Book Awards",type:"Faith books",status:"closed",date:null,dateLabel:"Closed Sept 30",note:"Closed Sept 30, 2026.",checked:"nov19"},
+  {name:"App Growth Awards",type:"Digital & apps",status:"closed",date:null,dateLabel:"Likely closed",note:"Usually closes late Sept — likely closed for this cycle.",checked:"nov19"},
+  {name:"Audio Production Awards",type:"Audio",status:"closed",date:null,dateLabel:"Closed Sept 16",note:"Closed Sept 16, 2026.",checked:"nov19"},
+  {name:"Signal Awards",type:"Podcast & audio",status:"closed",date:null,dateLabel:"Closed Sept 11",note:"Closed Sept 11, 2026.",checked:"nov19"},
+  {name:"Shorty Impact Awards",type:"Purpose / impact",status:"closed",date:null,dateLabel:"Closed Sept 10",note:"Final grace period ended Sept 10, 2026. Next cycle usually opens in April.",checked:"dec16"},
+  {name:"American Book Fest — Best Book Awards",type:"Books",status:"closed",date:null,dateLabel:"Closed Aug 31",note:"Closed Aug 31, 2026. Sister program American Legacy Awards closes Jan 31, 2027.",checked:"nov19"},
+  {name:"GRAMMY Awards",type:"Music & audio",status:"closed",date:null,dateLabel:"Closed Aug 21",note:"Closed Aug 21, 2026.",checked:"nov19"},
+  {name:"Clio Entertainment",type:"Entertainment marketing",status:"closed",date:null,dateLabel:"Closed Aug 7",note:"Final deadline was Aug 7, 2026. Next cycle usually opens mid-April.",url:"https://clios.com/clio-entertainment/entry-information/key-dates-5/",checked:"dec16"},
+  {name:"w3 Awards",type:"Digital",status:"closed",date:null,dateLabel:"Closed June 12",note:"Closed June 12, 2026.",checked:"nov19"},
+  {name:"Baptist Communicators Association",type:"Faith communications",status:"closed",date:null,dateLabel:"Closed June 5",note:"Closed June 5, 2026.",checked:"nov19"},
+  {name:"Latin GRAMMY",type:"Music & audio",status:"closed",date:null,dateLabel:"Closed May 31",note:"Closed May 31, 2026.",checked:"nov19"},
+  {name:"Communicator Awards",type:"Marketing",status:"closed",date:null,dateLabel:"Closed Apr 3",note:"Closed Apr 3, 2026.",checked:"nov19"},
+  {name:"GMA Dove Awards",type:"Faith music",status:"closed",date:null,dateLabel:"Closed spring",note:"Closed spring 2026.",checked:"nov19"},
+  {name:"Apple Design Awards",type:"Digital & apps",status:"closed",date:null,dateLabel:"Not open",note:"Not open for submission — Apple selects winners.",checked:"nov19"},
+  {name:"Google Play Best Of",type:"Digital & apps",status:"closed",date:null,dateLabel:"Not open",note:"Not open for submission — Google selects winners.",checked:"nov19"},
+  // ADDED DEC 17 — people & team awards
+  {name:"Gabriel Awards (Catholic Media Association)",type:"Faith communications",status:"open",date:"2027-01-31",note:"Deadline Jan 31, 2027 ($125/entry). Extended Feb 1–7 ($150). Covers work released Jan 1 – Dec 31, 2026. English and Spanish entries; no membership needed.",fit:"Entry credits the production team. Ask Awards@CatholicMediaAssociation.org whether an app-only release qualifies.",url:"https://www.catholicmediaassociation.org/",checked:"dec17"},
+  {name:"Rose d'Or Latinos",type:"Hispanic / Latino",status:"closed",date:null,dateLabel:"Next: ~June 2027",note:"Has an Audio category. The 2027 window closed Oct 9, 2026; entries for the next edition expected ~June 2027.",fit:"Honors the production and its team; calendar the next edition.",checked:"dec17"},
+  {name:"NRB Awards (National Religious Broadcasters)",type:"Faith communications",status:"unclear",date:null,dateLabel:"Check site",note:"Membership required to enter.",checked:"dec17"},
+  {name:"Hollywood Independent Music Awards (HIMA)",type:"Music",status:"unclear",date:null,dateLabel:"Check site",note:"For independent music releases — an option if Rudy Pérez's score is released as an album.",checked:"dec17"},
+];
+
+const ELIG={"Webby Awards": ["cond", "The app must be publicly live when entered, and judges review in English.", "App live in the App Store and/or Google Play, plus an English-subtitled walkthrough video."], "Digiday Video & TV Awards": ["no", "Honors brand and media-company video/TV campaigns, not the audiobook itself.", "A video campaign or series for VIVA with measurable results (PR firm)."], "Digiday Creator Awards": ["no", "Honors creator-led marketing campaigns.", "A campaign with creators/influencers around VIVA, with results."], "IPPY Awards (Independent Publisher)": ["no", "English-language books only.", "An English (NIV) edition."], "D&AD Awards": ["no", "Advertising and design craft award.", "A produced ad campaign or design work for VIVA."], "Odyssey Award": ["no", "Youth audiobooks only, and the current window (Nov 2025 \u2013 Oct 2026) ended before the December release.", "A youth edition released in a future window."], "The One Show": ["no", "Advertising and creative campaigns that ran in market.", "A VIVA ad campaign that runs publicly."], "Foreword INDIES": ["cond", "Takes books published in the award year; the New Testament came out in 2026. Not yet confirmed whether a Spanish, app-only audiobook is accepted.", "Foreword confirms it accepts an app-only Spanish audiobook; enter by Jan 22."], "New York Festivals Radio Awards": ["yes", "Work released Jan 1, 2026 \u2013 Jan 31, 2027 is eligible, including streamed work; has audiobook categories.", "Nothing extra \u2014 enter by Jan 31."], "Shorty Awards (19th)": ["cond", "Honors social media content and campaigns.", "VIVA social content or a launch campaign running on social platforms."], "Telly Awards (48th)": ["cond", "Video must be in English or subtitled in English.", "Trailer/promo video with English subtitles."], "Next Generation Indie Book Awards": ["no", "English-language books only.", "An English (NIV) edition."], "Nautilus Book Awards": ["unk", "Not confirmed whether Spanish-language or app-only audiobooks are accepted.", "Nautilus confirms it accepts this format."], "AudioFile Magazine": ["cond", "A review, not a contest; reviewers need access to the audio.", "Provide review access (files or codes); ask whether an app-only title can be reviewed."], "Booklist": ["cond", "A review, not a contest; aimed at titles libraries can buy.", "Ask whether an app-only title can be reviewed; library availability helps."], "Clio Music": ["cond", "Honors music marketing campaigns, not the music itself.", "A marketing campaign around Rudy P\u00e9rez's score."], "Cannes Lions": ["no", "Advertising/creative campaigns that ran in market.", "A VIVA ad campaign that runs publicly."], "Hispanic Marketing Council Strategic Excellence Awards": ["cond", "Honors Hispanic marketing campaigns with results.", "The launch campaign (PR firm) with measurable results."], "AICP Awards": ["no", "Honors produced commercials and ad production.", "A produced commercial for VIVA."], "Religion Communicators Council \u2014 DeRose-Hinkhouse": ["cond", "Members only.", "Faith Tech (or Liz) joins RCC before entering."], "Imagen Awards (41st)": ["cond", "Spanish entries need English subtitles; must first be released in a U.S. market; category fit confirmed Mar 1.", "English-subtitled screener and a matching 2027 category."], "ANA Multicultural Excellence Awards": ["cond", "Honors multicultural marketing campaigns.", "A multicultural campaign with results."], "Anthem Awards": ["cond", "Honors purpose/impact work.", "Documented impact, e.g. the NHCLC church network outreach."], "Christian Indie Awards (CIPA)": ["unk", "Not confirmed whether Spanish-language or app-only titles are accepted.", "CIPA confirms the format; enter before the final deadline."], "IBPA Book Awards": ["no", "Membership required, and the deadline for 2026 titles likely passed Dec 15.", "IBPA membership and a title in a future cycle (e.g. the English edition)."], "Independent Press Award": ["unk", "Language and format rules not checked.", "Confirm it accepts Spanish, app-only audiobooks."], "ALA Listen List": ["unk", "Committee picks titles; likely expects audiobooks libraries can buy.", "Ask RUSA; library availability (e.g. OverDrive) would likely be needed."], "NAMIC Vision Awards": ["unk", "2027 cycle not announced; rules not checked.", "Check rules when announced."], "Promax Awards": ["no", "Honors entertainment marketing and promos.", "A promo campaign for VIVA."], "iHeartPodcast Awards": ["no", "Podcasts only; no public submission.", "Release VIVA content as a podcast."], "People's Choice Podcast Awards": ["no", "Podcasts only.", "Release VIVA content as a podcast."], "Hispanicize Awards": ["unk", "No current cycle found.", "Check if the program returns."], "Adweek awards": ["no", "Advertising campaigns.", "A VIVA ad campaign."], "Mobile Growth Awards": ["unk", "No current cycle found; app-marketing focus.", "An app growth/marketing campaign with results."], "Fast Company World Changing Ideas": ["cond", "Closed for this cycle; honors social-impact work.", "Enter next cycle (fall 2027) with documented impact."], "Illumination Christian Book Awards": ["cond", "Closed for this cycle; language/format not checked.", "Next cycle (late 2027); confirm Spanish app-only titles are accepted."], "Guild of Music Supervisors Awards": ["no", "Honors music supervision for film/TV/games.", "Not a fit unless the score is placed in visual media."], "Audie Awards": ["cond", "Must be for sale in the U.S. as a CD or in digital format. VIVA is only in its own app.", "Paid access in the app accepted by the APA as 'for sale', or release through audiobook retailers."], "NAACP Image Awards": ["no", "Closed; low fit.", "\u2014"], "The Ambies": ["no", "Podcasts only.", "Release VIVA content as a podcast."], "SXSW Innovation Awards": ["cond", "Closed for this cycle.", "Enter next cycle (fall 2027) with the app."], "Hollywood Music in Media Awards": ["cond", "Closed; music in media.", "Next cycle, entering Rudy P\u00e9rez's score."], "SOVAS (Voice Arts Awards)": ["cond", "Closed for this season; not confirmed whether app-only releases qualify.", "SOVAS confirms the format; enter the 2028 season."], "ECPA Christian Book Awards": ["cond", "ECPA member publishers only.", "Faith Tech joins ECPA or partners with a member publisher."], "App Growth Awards": ["cond", "Closed for this cycle.", "Next cycle (~Sept 2027) with app growth results."], "Audio Production Awards": ["cond", "Closed for this cycle.", "Check rules for the next cycle."], "Signal Awards": ["no", "Podcast-focused.", "Release VIVA content as a podcast."], "Shorty Impact Awards": ["cond", "Closed; honors impact campaigns.", "Next cycle (opens ~April) with an impact campaign."], "American Book Fest \u2014 Best Book Awards": ["cond", "Closed; language/format not checked.", "Next cycle; confirm Spanish app-only titles are accepted."], "GRAMMY Awards": ["no", "Recordings must be in general distribution (stores, third-party retailers or major paid streaming services). An app-only release doesn't count.", "Release the audiobook, or Rudy P\u00e9rez's score as an album, to Spotify, Apple Music, etc. through a distributor."], "Clio Entertainment": ["no", "Honors entertainment marketing campaigns.", "A marketing campaign for VIVA."], "w3 Awards": ["cond", "Closed for this cycle.", "Next cycle (spring 2027) with the app."], "Baptist Communicators Association": ["cond", "Closed; members only.", "Membership and the next cycle."], "Latin GRAMMY": ["no", "Music recordings only, in general distribution.", "Release Rudy P\u00e9rez's score as an album on streaming services."], "Communicator Awards": ["cond", "Closed for this cycle.", "Next cycle (spring 2027) with the app or marketing."], "GMA Dove Awards": ["no", "Music recordings only.", "Release the score as an album on streaming services."], "Apple Design Awards": ["no", "Not open for submission; Apple picks winners.", "Apple selects it; the featuring nomination helps visibility."], "Google Play Best Of": ["no", "Not open for submission; Google picks winners.", "Google selects it; a strong launch helps."], "Gabriel Awards (Catholic Media Association)": ["cond", "The 2026 release window fits the December New Testament release, and Spanish is accepted. Not confirmed whether an app-only release counts.", "CMA confirms the app-only release qualifies; enter by Jan 31 (or Feb 7 with the late fee)."], "Rose d'Or Latinos": ["cond", "This edition's window closed Oct 9, 2026, before the release.", "Enter the next edition (~June 2027) in the Audio category."], "NRB Awards (National Religious Broadcasters)": ["cond", "Members only.", "Faith Tech joins NRB before entering."], "Hollywood Independent Music Awards (HIMA)": ["cond", "Honors independent music releases; the score isn't released as an album.", "Release Rudy P\u00e9rez's score as an independent album."]};
+const TAGS={"New York Festivals Radio Awards": ["people"], "SOVAS (Voice Arts Awards)": ["people", "english"], "Audie Awards": ["people", "english"], "Hollywood Music in Media Awards": ["people"], "GRAMMY Awards": ["people"], "Latin GRAMMY": ["people"], "IPPY Awards (Independent Publisher)": ["english"], "Next Generation Indie Book Awards": ["english"], "Telly Awards (48th)": ["english"], "IBPA Book Awards": ["english"], "Gabriel Awards (Catholic Media Association)": ["people", "new"], "Rose d'Or Latinos": ["people", "new"], "NRB Awards (National Religious Broadcasters)": ["people", "new"], "Hollywood Independent Music Awards (HIMA)": ["people", "new"]};
+const ROLES={"New York Festivals Radio Awards": "Director, writing, sound, original music, performers (named in the entry title)", "SOVAS (Voice Arts Awards)": "Director and producer (audio drama), ensemble cast, sound engineering, Spanish narration", "Audie Awards": "Production & sound design, ensemble cast, narrators", "Hollywood Music in Media Awards": "Composer (score in visual media only)", "GRAMMY Awards": "Producers, engineers, composer (if released to streaming)", "Latin GRAMMY": "Composer, producers (if the score is released as an album)", "Gabriel Awards (Catholic Media Association)": "Whole production team, credited on the entry", "Rose d'Or Latinos": "Production team", "NRB Awards (National Religious Broadcasters)": "Production team", "Hollywood Independent Music Awards (HIMA)": "Composer"};
+const TLABEL={people:"People & team",english:"English edition",new:"New"};
+const ELABEL={yes:"Eligible",cond:"Conditional",no:"Not eligible",unk:"Unknown"};
+
+const SHORTLIST = [
+  {tier:"Do now — before launch",items:[
+    {name:"App Store Featuring Nomination (Apple)",dl:null,dlText:"No fixed deadline — submit at least 2 weeks before the iOS release",when:"Submit as soon as the release date is set",why:"Not an award, but the highest-impact free step: asks Apple's editors to feature the app at launch.",
+     facts:[["What it is","A 'Featuring Nomination' submitted inside App Store Connect for an app launch, new content or an update."],["Lead time","Apple asks for at least 2 weeks' notice and recommends up to 3 months ahead. Submit as soon as the iOS release date is set (approval was still pending in mid-December)."],["Cost","Free"],["Who can submit","Someone on the Faith Tech App Store Connect team (Admin, App Manager or Marketing role)."]],
+     steps:["Confirm who on the team has App Store Connect access","Open the app in App Store Connect → Featuring → Nominations → Create Nomination","Choose type: App Launch; set the launch date","Write the description (1,000 characters max): what VIVA is, the celebrity cast, why it matters to Spanish-speaking listeners","Select relevant countries/regions (U.S., Mexico, Latin America, Spain)","Have promo assets ready in case Apple asks: app icon, screenshots, short video"],
+     link:"https://developer.apple.com/app-store/getting-featured/"},
+    {name:"Google Play — editorial / featuring request",dl:null,dlText:"No fixed deadline",when:"Alongside Apple",why:"Same idea for the Android app.",
+     facts:[["Note","Not researched in detail yet — Google's featuring process runs through Play Console. Ask whoever manages the Play Console account."]],
+     steps:["Ask the Play Console account owner what featuring or promotional options are available for the launch"]}
+  ]},
+  {tier:"Tier 1 — enter in January / February",items:[
+    {name:"Webby Awards (31st)",dl:"2027-02-05",dlText:"Feb 5, 2027 (extended)",dlNote:"Dec 18, 2026 final deadline only if the app is already public",when:"",why:"Best fit for the app. Apps must be live when entered, but don't need to have launched this season.",
+     facts:[["Enter","The VIVA app"],["Category","Apps, Software & Immersive → General Apps (pick the closest; a religion/spirituality or lifestyle app category if offered)"],["Eligibility","App must be live and accessible at the time of entry"],["Language","Non-English work is allowed, but must be accessible to mostly English-speaking judges"],["Fee","Shown at checkout; extended-deadline pricing is higher than Dec 18"]],
+     steps:["Wait until the app is live in both stores","App Store + Google Play links","Short English description of VIVA and what makes it different","Screenshots, plus a 1–2 minute walkthrough video with English subtitles","Notes for judges on how to navigate in English","Credits: Faith Tech, key team, celebrity cast highlights","Pay the entry fee per category"],
+     flag:"Entries are judged in English. A subtitled walkthrough video will matter a lot.",link:"https://www.webbyawards.com/eligibility-and-guidelines/"},
+    {name:"New York Festivals Radio Awards 2027",dl:"2027-01-31",dlText:"Jan 31, 2027",dlNote:"Payment due within 7 business days of submitting",when:"",why:"Has audiobook categories, and work released Jan 1, 2026 – Jan 31, 2027 is eligible, so the December 2026 release counts.",
+     facts:[["Enter","The Spanish audio Bible (NBLA and/or NJ)"],["Category","Audiobook categories (incl. Audio Book Technical Production Team); check the 2027 list"],["Eligibility","Released between Jan 1, 2026 and Jan 31, 2027"],["Format","Single entry: 1 piece + 1 supplemental case-study file. Series entry allows more files."],["Fee","Per category; shown at checkout. Late entries may carry a 10% late fee."],["Payment","Due within 7 business days of submitting"]],
+     steps:["Confirm the audio Bible is publicly released before Jan 31","Pick the strongest excerpt (an episode or book section) as the entry file","Write a 1-page case study: the production, cast, Miami & Mexico City sessions, scale","Production credits (director, producers, sound team)","Decide: one category or several (fee per category)","Submit by Jan 31 and pay within 7 business days"],
+     link:"https://radio.newyorkfestivals.com/Competition/Rules"}
+  ]},
+  {tier:"Tier 2 — spring 2027",items:[
+    {name:"Telly Awards (48th)",dl:null,dlText:"Not announced yet",dlNote:"Last season's final deadline was Feb 20",when:"",why:"For the trailer or promo video.",
+     facts:[["Enter","Trailer / promo video (Branded Content, Commercials & Marketing, or Social Video)"],["Eligibility","Work produced Jan 1, 2025 or later"],["Language","Must be in English or subtitled in English"],["Fee","Per category"]],
+     steps:["Finished trailer with English subtitles","Public video link (needed for People's Telly)","Pick 1–2 categories","Credits for the production team"],link:"https://www.tellyawards.com/work/eligibility/"},
+    {name:"Imagen Awards (41st)",dl:null,dlText:"Not announced yet",dlNote:"Call for entries opens Mar 1, 2027",when:"",why:"The main Latino entertainment awards. Spanish-language work is accepted if released first in a U.S. market.",
+     facts:[["Enter","Trailer/advertising, and possibly the audio Bible under podcast-type categories — confirm categories in March"],["Eligibility","Last cycle: first aired/distributed May 1 – Apr 30. Spanish entries need English subtitles."],["Fee","Last cycles were about $250–$300 per entry, per category"]],
+     steps:["Check the 2027 categories on Mar 1","English-subtitled screener","Signed waiver & release","Headshots/bios if entering performers"],link:"https://www.imagen.org/awards/call-for-entries/guidelines/"}
+  ]},
+  {tier:"Tier 3 — the big ones (summer / fall 2027)",items:[
+    {name:"Audie Awards 2028",dl:null,dlText:"Not announced yet",dlNote:"Submissions expected to open ~June 2027",when:"",why:"Strongest category fit: there's a Spanish-language Audie, plus Best Production & Sound Design and Ensemble Performance (which now includes audio drama).",
+     facts:[["Enter","The Spanish audio Bible"],["Categories","Español – Spanish Language; Best Production and Sound Design; Ensemble Performance; Faith-Based"],["Eligibility","Release-date window runs Nov 1 – Oct 31, so a December 2026 release should fall in the 2028 cycle"],["Requirement","Must be for sale in the U.S. as a CD or in digital format, at least 51% spoken word. Titles not on Audible can be submitted via a Dropbox link."],["Limits","One entry per category type; up to 4 titles per category"]],
+     steps:["Ask the APA whether an app-only title qualifies (and whether it matters that access is paid or free)","Document the official U.S. release date","Decide whether to join the APA (affects fees and limits)","Calendar the June 2027 call for entries"],
+     flag:"VIVA is app-only. If listeners pay for it in the app, it may qualify as 'for sale in digital format' — confirm with the APA before planning around it. If the app is free, it likely does not qualify.",link:"https://www.audiopub.org/audie-awards"},
+    {name:"SOVAS Voice Arts Awards (2028 season)",dl:null,dlText:"Not announced yet",dlNote:"2028 season expected to open in fall 2027",when:"",why:"Has Spanish-language audiobook categories and honors the voice cast directly. The 2027 window closed Oct 12, 2026, so VIVA goes into the next season.",
+     facts:[["Enter","Audio Bible excerpts; possibly individual narrators"],["Categories","Spanish audiobook narration categories (fiction / non-fiction)"],["Eligibility","Released within the season's eligibility period"]],
+     steps:["Confirm with SOVAS that an app-only release qualifies","Calendar the 2028 season opening","Pick standout performances to submit","Get talent/rights permission for excerpts"],link:"https://sovas.secure-platform.com/a/page/RulesAndFees"},
+    {name:"ECPA Christian Book Awards (2028)",dl:null,dlText:"Not announced yet",dlNote:"Last cycle took submissions Sept 1–30",when:"",why:"Has Bibles and Audio categories.",
+     facts:[["Who can submit","ECPA member publishers only"],["Timing","Last cycle took submissions Sept 1–30 for the following spring"]],
+     steps:["Check whether Faith Tech (or a distributor) is an ECPA member","Calendar September 2027"],link:"https://rushtopress.org/?p=18614"}
+  ]}
+];
+const SKIP = [
+  ["IPPY Awards","English-language books only. Revisit when the English (NIV) version comes out."],
+  ["Next Generation Indie Book Awards","English-language books only. Revisit for the English version."],
+  ["Odyssey Award","For youth audiobooks, and the current window (Nov 2025 – Oct 2026) has passed."],
+  ["GRAMMY Awards","Recordings must be in general distribution: stores, third-party online retailers or major paid streaming services (Spotify, Apple Music, etc.). An app-only release doesn't qualify unless VIVA is also put on one of those services."],
+  ["Digiday, D&AD, One Show, Cannes Lions","Advertising-industry awards. Only worth it if a paid ad campaign runs — revisit with the PR firm."]
+];
+function renderShortlist(){
+  document.getElementById("shortlist").innerHTML=SHORTLIST.map(t=>`<div class="tier">${t.tier}</div>`+t.items.map(c=>
+    `<details class="card"><summary><span class="cname">${c.name}</span>${c.when?`<span class="cwhen">${c.when}</span>`:""}<span class="cdl"><strong>Deadline:</strong> ${c.dlText}${c.dl?(()=>{const d=daysUntil(c.dl);return ` <span class="days ${d<0?"cool":d<=7?"hot":d<=30?"warm":"cool"}" style="display:inline">(${d<0?"passed":d===0?"today":d===1?"tomorrow":d+" days left"})</span>`})():""}${c.dlNote?`<span class="cdn">${c.dlNote}</span>`:""}</span><span class="cwhy">${c.why}</span></summary>
+     <div class="cbody"><div class="cbdl"><strong>Submission deadline:</strong> ${c.dlText}${c.dl?(()=>{const d=daysUntil(c.dl);return ` (${d<0?"passed":d===0?"today":d===1?"tomorrow":d+" days left"})`})():""}${c.dlNote?`<span class="cdn">${c.dlNote}</span>`:""}</div><dl>${c.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>
+     <h4>Entry checklist</h4><ul class="chk">${c.steps.map(s=>`<li>${s}</li>`).join("")}</ul>
+     ${c.flag?`<div class="flag">⚠ ${c.flag}</div>`:""}
+     ${c.link?`<p style="margin:10px 0 0"><a href="${c.link}" target="_blank" rel="noopener" style="color:var(--orange-dark)">Official rules →</a></p>`:""}</div></details>`).join("")).join("");
+  document.getElementById("skiplist").innerHTML=SKIP.map(s=>`<li><strong>${s[0]}</strong> — ${s[1]}</li>`).join("");
+}
+
+const LABEL={open:"Open now",soon:"Opens soon",unclear:"Unclear",closed:"Closed"};
+const ORDER={open:0,soon:1,unclear:2,closed:3};
+const today=new Date(); today.setHours(0,0,0,0);
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const daysUntil=d=>Math.round((new Date(d+"T00:00:00")-today)/864e5);
+let sortKey="date", sortDir=1, statusSel="";
+
+function stats(){
+  const c={open:0,soon:0,unclear:0,closed:0}; AWARDS.forEach(a=>c[a.status]++);
+  document.getElementById("stats").innerHTML=Object.keys(c).map(k=>
+    `<button class="stat ${k} ${statusSel===k?"active":""}" data-s="${k}"><div class="n">${c[k]}</div><div class="l">${LABEL[k]}</div></button>`).join("");
+  document.querySelectorAll(".stat").forEach(b=>b.onclick=()=>{statusSel=statusSel===b.dataset.s?"":b.dataset.s;document.getElementById("statusFilter").value=statusSel;stats();render();});
+}
+function urgent(){
+  const up=AWARDS.filter(a=>a.date&&a.status!=="closed").map(a=>({...a,d:daysUntil(a.date)})).filter(a=>a.d>=0&&a.d<=45).sort((x,y)=>x.d-y.d);
+  const el=document.getElementById("urgent");
+  if(!up.length){el.style.display="none";return;}
+  el.innerHTML=`<h2>Coming up in the next 45 days</h2><ul>${up.map(a=>`<li><strong>${a.name}</strong> — ${fmt(a.date)} (${a.d===0?"today":a.d===1?"tomorrow":a.d+" days"})</li>`).join("")}</ul>`;
+}
+function types(){
+  const s=document.getElementById("typeFilter");
+  [...new Set(AWARDS.map(a=>a.type))].sort().forEach(t=>s.insertAdjacentHTML("beforeend",`<option>${t}</option>`));
+}
+function cmp(a,b){
+  if(sortKey==="date"){
+    const so=ORDER[a.status]-ORDER[b.status]; if(so) return so;
+    if(a.date&&b.date) return (a.date<b.date?-1:a.date>b.date?1:0)*sortDir;
+    if(a.date) return -1; if(b.date) return 1; return a.name.localeCompare(b.name);
+  }
+  if(sortKey==="elig"){const o={yes:0,cond:1,unk:2,no:3};return ((o[(ELIG[a.name]||[])[0]]??9)-(o[(ELIG[b.name]||[])[0]]??9)||a.name.localeCompare(b.name))*sortDir;}
+  if(sortKey==="status") return (ORDER[a.status]-ORDER[b.status]||a.name.localeCompare(b.name))*sortDir;
+  return String(a[sortKey]||"").localeCompare(String(b[sortKey]||""))*sortDir;
+}
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const t=document.getElementById("typeFilter").value;
+  const ef=document.getElementById("eligFilter").value;
+  const tf=document.getElementById("tagFilter").value;
+  const list=AWARDS.filter(a=>(!tf||(TAGS[a.name]||[]).includes(tf))&&(!statusSel||a.status===statusSel)&&(!t||a.type===t)&&(!ef||(ELIG[a.name]||[])[0]===ef)&&
+    (!q||(a.name+" "+a.type+" "+a.note+" "+(a.fit||"")+" "+(ELIG[a.name]||[]).join(" ")+" "+(ROLES[a.name]||"")+" "+(TAGS[a.name]||[]).map(x=>TLABEL[x]).join(" ")).toLowerCase().includes(q))).sort(cmp);
+  document.getElementById("count").textContent=`${list.length} of ${AWARDS.length} awards`;
+  document.getElementById("rows").innerHTML=list.map(a=>{
+    let dateCell=a.dateLabel||"—";
+    if(a.date){
+      const d=daysUntil(a.date);
+      const cls=d<0?"cool":d<=7?"hot":d<=30?"warm":"cool";
+      const txt=d<0?"passed — check next tier":d===0?"today":d===1?"tomorrow":`${d} days left`;
+      dateCell=`${fmt(a.date)}<span class="days ${cls}">${txt}</span>`;
+    }
+    const name=a.url?`<a href="${a.url}" target="_blank" rel="noopener">${a.name}</a>`:a.name;
+    return `<tr class="${a.status}">
+      <td><div class="award">${name}</div><div class="type">${a.type}</div>${ROLES[a.name]?`<div class="roles"><strong>Honors:</strong> ${ROLES[a.name]}</div>`:""}${TAGS[a.name]?`<div class="tags">${TAGS[a.name].map(x=>`<span class="tag ${x}">${TLABEL[x]}</span>`).join("")}</div>`:""}</td>
+      <td><span class="pill ${a.status}">${LABEL[a.status]}</span></td>
+      <td class="date">${dateCell}</td>
+      <td class="note">${a.note}${a.fit?`<span class="fit">${a.fit}</span>`:""}</td>
+      <td class="elig">${(()=>{const e=ELIG[a.name];return e?`<span class="ep ${e[0]}">${ELABEL[e[0]]}</span><div class="er">${e[1]}</div><div class="eq"><strong>To qualify:</strong> ${e[2]}</div>`:"—"})()}</td>
+      <td class="checked">${a.checked==="dec16"?"Checked Dec 16":a.checked==="dec17"?"Checked Dec 17":"From Nov 19"}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("th .arr").forEach(s=>s.textContent="");
+  const th=document.querySelector(`th[data-k="${sortKey}"] .arr`); if(th) th.textContent=sortDir>0?"▲":"▼";
+}
+document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:1;sortKey=k;render();});
+document.getElementById("q").oninput=render;
+document.getElementById("typeFilter").onchange=render;
+document.getElementById("eligFilter").onchange=render;
+document.getElementById("tagFilter").onchange=render;
+document.getElementById("statusFilter").onchange=e=>{statusSel=e.target.value;stats();render();};
+renderShortlist(); stats(); urgent(); types(); render();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¡VIVA! La Santa Biblia — Awards Tracker</title>
+<style>
+  :root{
+    --orange:#E2711D; --orange-dark:#B4560F; --orange-soft:#FDF1E7;
+    --ink:#1F1A17; --muted:#6B625C; --line:#E9E2DC; --bg:#FAF8F6; --card:#fff;
+    --open:#1E7A46; --open-bg:#E6F4EC;
+    --soon:#1F5FA8; --soon-bg:#E7EFFA;
+    --unclear:#8A6100; --unclear-bg:#FFF4D6;
+    --closed:#7A7470; --closed-bg:#F0EDEA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:var(--ink);color:#fff;padding:28px 20px 24px;border-bottom:5px solid var(--orange)}
+  .wrap{max-width:1320px;margin:0 auto}
+  .eyebrow{color:var(--orange);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  h1{margin:6px 0 4px;font-size:28px;line-height:1.2}
+  .sub{color:#CFC7C1;font-size:14px}
+  main{padding:20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .stat:hover{border-color:var(--orange)}
+  .stat.active{outline:2px solid var(--orange);outline-offset:-2px}
+  .stat .n{font-size:28px;font-weight:700}
+  .stat .l{font-size:13px;color:var(--muted)}
+  .stat.open .n{color:var(--open)} .stat.soon .n{color:var(--soon)} .stat.unclear .n{color:var(--unclear)} .stat.closed .n{color:var(--closed)}
+  .urgent{background:var(--orange-soft);border:1px solid #F5CFAE;border-left:5px solid var(--orange);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+  .urgent h2{margin:0 0 8px;font-size:16px;color:var(--orange-dark)}
+  .urgent ul{margin:0;padding-left:18px}
+  .urgent li{margin:3px 0;font-size:14px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .controls input,.controls select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .controls input{flex:1;min-width:200px}
+  .count{font-size:13px;color:var(--muted)}
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{position:sticky;top:0;background:#F4EFEA;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+  th:hover{color:var(--orange-dark)}
+  th .arr{color:var(--orange)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr.closed td{color:var(--closed)}
+  .award{font-weight:600}
+  .award a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--orange)}
+  .award a:hover{color:var(--orange-dark)}
+  .type{font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .pill.open{color:var(--open);background:var(--open-bg)} .pill.soon{color:var(--soon);background:var(--soon-bg)}
+  .pill.unclear{color:var(--unclear);background:var(--unclear-bg)} .pill.closed{color:var(--closed);background:var(--closed-bg)}
+  .date{white-space:nowrap;font-weight:600}
+  .days{display:block;font-size:12px;font-weight:600}
+  .days.hot{color:#C0392B} .days.warm{color:var(--orange-dark)} .days.cool{color:var(--muted)}
+  .note{color:var(--ink)} tr.closed .note{color:var(--closed)}
+  .fit{display:block;margin-top:4px;font-size:12px;color:var(--orange-dark)}
+  .checked{font-size:11px;color:var(--muted);white-space:nowrap}
   td.elig{min-width:260px;font-size:13px}
   .ep{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;margin-bottom:4px}
   .ep.yes{color:var(--open);background:var(--open-bg)} .ep.cond{color:var(--unclear);background:var(--unclear-bg)} .ep.no{color:#8E2B2B;background:#F8E3E3} .ep.unk{color:var(--closed);background:var(--closed-bg)}

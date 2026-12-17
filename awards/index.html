@@ -108,7 +108,7 @@
   <div class="wrap">
     <div class="eyebrow">¡VIVA! La Santa Biblia · Faith Tech</div>
     <h1>Awards Submission Tracker</h1>
-    <div class="sub">Deadlines last checked <strong id="checkedDate">December 16, 2026</strong>; shortlist and eligibility added <strong>December 17, 2026</strong>. Countdowns update automatically each day. Always confirm on the award's own site before submitting.</div>
+    <div class="sub">Deadlines last checked <strong id="checkedDate">December 16, 2026</strong>; shortlist and eligibility updated <strong>December 17, 2026</strong>. Countdowns update automatically each day. Always confirm on the award's own site before submitting.</div>
   </div>
 </header>
 
@@ -119,7 +119,7 @@
     <div class="assume"><strong>Before entering, confirm:</strong>
       <ul>
         <li>The exact public release date of the app and the audio Bible (several awards depend on it).</li>
-        <li>Whether the audio Bible is sold or streamed as a standalone audiobook in the U.S. — the Audies require it to be for sale.</li>
+        <li>Whether listeners pay for the audio Bible inside the app (purchase or subscription). VIVA is app-only — not on Audible, Spotify or other stores — and some awards require the title to be for sale or in general distribution.</li>
         <li>Who at Faith Tech holds the App Store Connect and rights-holder access needed to submit.</li>
       </ul>
     </div>
@@ -268,15 +268,12 @@ const SHORTLIST = [
   ]},
   {tier:"Tier 3 — the big ones (summer / fall 2027)",items:[
     {name:"Audie Awards 2028",when:"Submissions likely open ~June 2027",why:"Strongest category fit: there's a Spanish-language Audie, plus Best Production & Sound Design and Ensemble Performance (which now includes audio drama).",
-     facts:[["Enter","The Spanish audio Bible"],["Categories","Español – Spanish Language; Best Production and Sound Design; Ensemble Performance; Faith-Based"],["Eligibility","Release-date window runs Nov 1 – Oct 31, so a Jan 2027 release should fall in the 2028 cycle"],["Requirement","Must be available for sale in the U.S. (digital is fine), at least 51% spoken word"],["Limits","One entry per category type; up to 4 titles per category"]],
-     steps:["Confirm it's for sale as an audiobook in the U.S.","Document the official U.S. release date","Decide whether to join the APA (affects fees and limits)","Calendar the June 2027 call for entries"],
-     flag:"Must be on sale in the U.S. If VIVA is only in its own app, ask whether it will also be on Audible / Apple Books / Spotify.",link:"https://www.audiopub.org/audie-awards"},
+     facts:[["Enter","The Spanish audio Bible"],["Categories","Español – Spanish Language; Best Production and Sound Design; Ensemble Performance; Faith-Based"],["Eligibility","Release-date window runs Nov 1 – Oct 31, so a Jan 2027 release should fall in the 2028 cycle"],["Requirement","Must be for sale in the U.S. as a CD or in digital format, at least 51% spoken word. Titles not on Audible can be submitted via a Dropbox link."],["Limits","One entry per category type; up to 4 titles per category"]],
+     steps:["Ask the APA whether an app-only title qualifies (and whether it matters that access is paid or free)","Document the official U.S. release date","Decide whether to join the APA (affects fees and limits)","Calendar the June 2027 call for entries"],
+     flag:"VIVA is app-only. If listeners pay for it in the app, it may qualify as 'for sale in digital format' — confirm with the APA before planning around it. If the app is free, it likely does not qualify.",link:"https://www.audiopub.org/audie-awards"},
     {name:"SOVAS Voice Arts Awards (2028 season)",when:"Likely fall 2027",why:"Has Spanish-language audiobook categories and honors the voice cast directly. The 2027 window closed Oct 12, 2026, so VIVA goes into the next season.",
      facts:[["Enter","Audio Bible excerpts; possibly individual narrators"],["Categories","Spanish audiobook narration categories (fiction / non-fiction)"],["Eligibility","Released within the season's eligibility period"]],
-     steps:["Calendar the 2028 season opening","Pick standout performances to submit","Get talent/rights permission for excerpts"],link:"https://sovas.secure-platform.com/a/page/RulesAndFees"},
-    {name:"GRAMMY Awards (70th, 2028)",when:"Entry period likely July–Aug 2027",why:"Best Audio Book, Narration & Storytelling Recording. The 69th window ended Aug 28, 2026, so a January 2027 release goes into the next cycle.",
-     facts:[["Enter","The audio Bible as a spoken-word album"],["Who can submit","Recording Academy members or registered media companies only"],["Distribution","Must be commercially released on approved platforms within the window"]],
-     steps:["Register Faith Tech as a media company when registration opens (~June 2027)","Make sure the recording is on approved streaming/sales platforms","Calendar the online entry period"],link:"https://www.grammy.com/awards/faq/"},
+     steps:["Confirm with SOVAS that an app-only release qualifies","Calendar the 2028 season opening","Pick standout performances to submit","Get talent/rights permission for excerpts"],link:"https://sovas.secure-platform.com/a/page/RulesAndFees"},
     {name:"ECPA Christian Book Awards (2028)",when:"Submissions in September",why:"Has Bibles and Audio categories.",
      facts:[["Who can submit","ECPA member publishers only"],["Timing","Last cycle took submissions Sept 1–30 for the following spring"]],
      steps:["Check whether Faith Tech (or a distributor) is an ECPA member","Calendar September 2027"],link:"https://rushtopress.org/?p=18614"}
@@ -287,6 +284,7 @@ const SKIP = [
   ["Next Generation Indie Book Awards","English-language books only. Revisit for the English version."],
   ["Foreword INDIES","Only takes books published in the award year (the current cycle is for 2026 titles). VIVA would go into the next cycle (~Jan 2028)."],
   ["Odyssey Award","For youth audiobooks, and the current window (Nov 2025 – Oct 2026) has passed."],
+  ["GRAMMY Awards","Recordings must be in general distribution: stores, third-party online retailers or major paid streaming services (Spotify, Apple Music, etc.). An app-only release doesn't qualify unless VIVA is also put on one of those services."],
   ["Digiday, D&AD, One Show, Cannes Lions","Advertising-industry awards. Only worth it if a paid ad campaign runs — revisit with the PR firm."]
 ];
 function renderShortlist(){

@@ -78,6 +78,7 @@
   .cname{font-weight:700;font-size:16px}
   .cwhen{font-size:13px;font-weight:600;color:var(--orange-dark)}
   .cdl{flex-basis:100%;margin-left:22px;font-size:14px;color:var(--ink)} .cdl strong{color:var(--orange-dark)} .cdn{display:block;font-size:12px;color:var(--muted)}
+  .cbdl{background:var(--orange-soft);border-radius:6px;padding:8px 12px;margin:0 0 12px;font-size:14px} .cbdl strong{color:var(--orange-dark)}
   .cwhy{flex-basis:100%;font-size:13px;color:var(--muted);margin-left:22px}
   .cbody{padding:0 16px 14px 38px;font-size:14px}
   .cbody dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 10px}
@@ -266,7 +267,7 @@ const SHORTLIST = [
   ]},
   {tier:"Tier 1 — enter in January / February",items:[
     {name:"Webby Awards (31st)",dl:"2027-02-05",dlText:"Feb 5, 2027 (extended)",dlNote:"Dec 18, 2026 final deadline only if the app is already public",when:"",why:"Best fit for the app. Apps must be live when entered, but don't need to have launched this season.",
-     facts:[["Enter","The VIVA app"],["Category","Apps, Software & Immersive → General Apps (pick the closest; a religion/spirituality or lifestyle app category if offered)"],["Eligibility","App must be live and accessible at the time of entry"],["Language","Non-English work is allowed, but must be accessible to mostly English-speaking judges"],["Fee","Shown at checkout; extended-deadline pricing is higher than Dec 18"],["Deadline","Final Dec 18, 2026 if the app is already public; otherwise extended Feb 5, 2027"]],
+     facts:[["Enter","The VIVA app"],["Category","Apps, Software & Immersive → General Apps (pick the closest; a religion/spirituality or lifestyle app category if offered)"],["Eligibility","App must be live and accessible at the time of entry"],["Language","Non-English work is allowed, but must be accessible to mostly English-speaking judges"],["Fee","Shown at checkout; extended-deadline pricing is higher than Dec 18"]],
      steps:["Wait until the app is live in both stores","App Store + Google Play links","Short English description of VIVA and what makes it different","Screenshots, plus a 1–2 minute walkthrough video with English subtitles","Notes for judges on how to navigate in English","Credits: Faith Tech, key team, celebrity cast highlights","Pay the entry fee per category"],
      flag:"Entries are judged in English. A subtitled walkthrough video will matter a lot.",link:"https://www.webbyawards.com/eligibility-and-guidelines/"},
     {name:"New York Festivals Radio Awards 2027",dl:"2027-01-31",dlText:"Jan 31, 2027",dlNote:"Payment due within 7 business days of submitting",when:"",why:"Has audiobook categories, and work released Jan 1, 2026 – Jan 31, 2027 is eligible, so the December 2026 release counts.",
@@ -305,7 +306,7 @@ const SKIP = [
 function renderShortlist(){
   document.getElementById("shortlist").innerHTML=SHORTLIST.map(t=>`<div class="tier">${t.tier}</div>`+t.items.map(c=>
     `<details class="card"><summary><span class="cname">${c.name}</span>${c.when?`<span class="cwhen">${c.when}</span>`:""}<span class="cdl"><strong>Deadline:</strong> ${c.dlText}${c.dl?(()=>{const d=daysUntil(c.dl);return ` <span class="days ${d<0?"cool":d<=7?"hot":d<=30?"warm":"cool"}" style="display:inline">(${d<0?"passed":d===0?"today":d===1?"tomorrow":d+" days left"})</span>`})():""}${c.dlNote?`<span class="cdn">${c.dlNote}</span>`:""}</span><span class="cwhy">${c.why}</span></summary>
-     <div class="cbody"><dl>${c.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>
+     <div class="cbody"><div class="cbdl"><strong>Submission deadline:</strong> ${c.dlText}${c.dl?(()=>{const d=daysUntil(c.dl);return ` (${d<0?"passed":d===0?"today":d===1?"tomorrow":d+" days left"})`})():""}${c.dlNote?`<span class="cdn">${c.dlNote}</span>`:""}</div><dl>${c.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>
      <h4>Entry checklist</h4><ul class="chk">${c.steps.map(s=>`<li>${s}</li>`).join("")}</ul>
      ${c.flag?`<div class="flag">⚠ ${c.flag}</div>`:""}
      ${c.link?`<p style="margin:10px 0 0"><a href="${c.link}" target="_blank" rel="noopener" style="color:var(--orange-dark)">Official rules →</a></p>`:""}</div></details>`).join("")).join("");
